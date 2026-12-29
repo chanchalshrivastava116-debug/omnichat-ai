@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Volume2, ListChecks } from 'lucide-react'
-import { Chart, Telemetry, NAMES } from './Insights.jsx'
+import { Chart, NAMES } from './Insights.jsx'
 import Markdown from 'react-markdown'
 import gfm from 'remark-gfm'
 import { Prism as Code } from 'react-syntax-highlighter'
@@ -37,7 +37,6 @@ export default function Message({ m, onQuiz, busy, onEdit }) {
     </details>)}
     <Markdown remarkPlugins={[gfm]} components={{ pre: Block }}>{m.text}</Markdown>
     {m.chartData?.length > 0 && <Chart type={m.chartType} data={m.chartData} />}
-    {m.meta && <Telemetry meta={m.meta} />}
     <div className="no-print flex gap-2">
       <button className="btn" onClick={() => speak(m.text)}><Volume2 size={14} className="inline" /> Read aloud / stop</button>
       <button className="btn" disabled={busy} onClick={() => onQuiz(m.text)}><ListChecks size={14} className="inline" /> Make quiz</button>
